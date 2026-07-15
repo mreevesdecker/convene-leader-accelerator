@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- ============================================================
+     BASE TEMPLATE — Leader Accelerator landing page
+     Frozen master: ../leader-accelerator-site/index.html (Convene x Leader)
+     Sections are tagged [KEEP] (brand-stable) or [SWAP] (per audience/partner).
+     Only edit inside [SWAP] zones. Never rebuild the [KEEP] curriculum engine.
+     See BRIEF.md for the full decisions record and voice guide.
+     ============================================================ -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leader Accelerator — Convene × System &amp; Soul</title>
+<meta name="description" content="On-demand leadership training plus live coaching for the people expected to lead, manage, and perform. A Convene member benefit, powered by the System &amp; Soul framework.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leader Accelerator — Convene × System &amp; Soul">
+<meta property="og:description" content="You're entrusted to lead. You were never handed a road map. On-demand leadership training plus live coaching — a Convene member benefit.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Leader Accelerator — Convene × System &amp; Soul">
+<meta name="twitter:description" content="You're entrusted to lead. You were never handed a road map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#3C4258;
+    --ink:#141414;
+    --gray:#6A6D77;
+    --line:#E3E6EC;
+    --paper:#F7F8FA;
+    --royal:#4D80F3;
+    --sky:#B0C8FC;
+    --soul:#EC1D5E;
+    --system:#FBB731;
+    --system-ink:#C98A00;
+    --strategy:#2196F3;
+    --convene:#FD4007;
+    --wrap:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Poppins',sans-serif;color:var(--gray);background:#fff;font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+  h1,h2,h3,h4{color:var(--navy);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+  h1{font-size:clamp(2.4rem,4.8vw,4rem);font-weight:700}
+  h2{font-size:clamp(1.9rem,3.2vw,2.75rem)}
+  h3{font-size:1.2rem}
+  p{font-size:1.0625rem}
+  .eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soul)}
+  .eyebrow.alt{color:var(--convene)}
+  .eyebrow.light{color:var(--sky)}
+  strong{font-weight:600;color:var(--navy)}
+  section{padding:104px 0}
+  .rule{height:6px;display:flex;border-radius:99px;overflow:hidden;width:180px}
+  .rule i{flex:1}
+  .rule i:nth-child(1){background:var(--soul)}
+  .rule i:nth-child(2){background:var(--system)}
+  .rule i:nth-child(3){background:var(--strategy)}
+
+  /* ---------- CO-BRAND LOCKUP ---------- */
+  .topbar{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);z-index:60}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;gap:24px}
+  .lockup{display:flex;align-items:center;gap:20px}
+  .lockup img.convene{height:44px;width:auto;display:block}
+  .lockup img.s2{height:28px;width:auto;display:block}
+  .lockup .x{width:26px;text-align:center;color:var(--line);font-size:1.1rem;font-weight:300;user-select:none}
+  .lockup .x:before{content:"×";color:#C7CCD6}
+  .nav{display:flex;align-items:center;gap:32px}
+  .nav a{color:var(--navy);text-decoration:none;font-size:.9rem;font-weight:500}
+  .nav a:hover{color:var(--soul)}
+  .btn{display:inline-block;border-radius:99px;padding:15px 30px;font-size:.95rem;font-weight:600;text-decoration:none;transition:.18s;border:2px solid transparent;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--soul);color:#fff}
+  .btn-primary:hover{background:#c8144d;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--navy);color:var(--navy);background:transparent}
+  .btn-ghost:hover{background:var(--navy);color:#fff}
+  .btn-light{background:#fff;color:var(--navy)}
+  .btn-light:hover{transform:translateY(-1px)}
+  .btn-sm{padding:11px 22px;font-size:.85rem}
+
+  /* partnership band */
+  .band{background:var(--navy);color:var(--sky);text-align:center;padding:11px 0;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+  .band b{color:#fff;font-weight:600}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:92px 0 84px;background:linear-gradient(170deg,#fff 0%,#F7F8FA 55%,#EFF3FB 100%);position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-180px;top:-140px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(77,128,243,.13),transparent 66%)}
+  .hero .wrap{position:relative;z-index:1;max-width:920px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-size:.78rem;font-weight:600;color:var(--navy);letter-spacing:.03em;box-shadow:0 2px 10px rgba(60,66,88,.05)}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--convene)}
+  .hero h1{margin:30px 0 0}
+  .hero h1 em{font-style:normal;color:var(--soul)}
+  .hero .lede{font-size:1.28rem;margin-top:26px;max-width:700px;font-weight:300;color:var(--navy)}
+  .hero .lede .aside{color:var(--gray);font-size:1.08rem}
+  .hero .lede2{font-size:1.08rem;margin-top:20px;max-width:680px;font-weight:300;padding-left:18px;border-left:3px solid var(--soul)}
+  .hero .cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:40px}
+  .hero .fine{font-size:.85rem;margin-top:18px}
+
+  /* ---------- STAT STRIP ---------- */
+  .strip{background:var(--navy)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+  .strip > .wrap > div{padding:40px 32px;border-right:1px solid rgba(255,255,255,.11)}
+  .strip > .wrap > div:first-child{padding-left:0}
+  .strip > .wrap > div:last-child{border-right:0}
+  .strip b{display:block;color:#fff;font-size:2.1rem;font-weight:600;line-height:1;letter-spacing:-.02em}
+  .strip p{color:var(--sky);font-size:.9rem;margin-top:10px}
+  .strip small{color:rgba(176,200,252,.55);font-size:.72rem;display:block;margin-top:8px}
+
+  /* ---------- PROBLEM ---------- */
+  .problem h2{margin:18px 0 0;max-width:800px}
+  .gap{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+  .gapcard{background:var(--paper);border-radius:18px;padding:38px 36px;border-top:4px solid var(--soul)}
+  .gapcard:nth-child(2){border-top-color:var(--strategy)}
+  .gapcard .who{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-bottom:14px}
+  .gapcard h3{margin-bottom:14px;font-size:1.3rem}
+  .gapcard p + p{margin-top:14px}
+  .gapcard .tell{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:.9rem}
+  .gapcard .tell b{display:block;color:var(--navy);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+  .pull{margin-top:52px;border-left:4px solid var(--soul);padding:8px 0 8px 26px;max-width:780px}
+  .pull p{font-size:1.35rem;font-style:italic;color:var(--navy);font-weight:400;line-height:1.5}
+
+  /* ---------- OFFER ---------- */
+  .offer{background:var(--paper)}
+  .offer .head{max-width:740px}
+  .offer h2{margin:18px 0 16px}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+  .pillar{background:#fff;border-radius:18px;padding:34px 30px;border-top:5px solid var(--soul);box-shadow:0 1px 3px rgba(60,66,88,.06)}
+  .pillar:nth-child(2){border-top-color:var(--system)}
+  .pillar:nth-child(3){border-top-color:var(--strategy)}
+  .pillar .tag{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--soul)}
+  .pillar:nth-child(2) .tag{color:var(--system-ink)}
+  .pillar:nth-child(3) .tag{color:var(--strategy)}
+  .pillar h3{margin:8px 0 14px}
+  .pillar p{font-size:.95rem}
+
+  /* ---------- CURRICULUM BUILDER ---------- */
+  .curriculum{background:#fff}
+  .cur-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .cur-head h2{margin:16px 0 12px}
+  .cur-head .intro{max-width:620px}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 20px;font-size:.85rem;font-weight:500;color:var(--navy);cursor:pointer;font-family:inherit;transition:.15s}
+  .chip:hover{border-color:var(--navy)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip[data-f="soul"].on{background:var(--soul);border-color:var(--soul)}
+  .chip[data-f="system"].on{background:var(--system);border-color:var(--system);color:var(--ink)}
+  .chip[data-f="strategy"].on{background:var(--strategy);border-color:var(--strategy)}
+
+  .cur-grid{display:grid;grid-template-columns:1fr 380px;gap:32px;margin-top:24px;align-items:start}
+  .tracks{display:flex;flex-direction:column;gap:16px}
+
+  .track{border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:.16s;overflow:hidden}
+  .track:hover{border-color:#C7CCD6;box-shadow:0 8px 24px rgba(60,66,88,.06)}
+  .track.on{border-color:var(--soul);box-shadow:0 8px 24px rgba(236,29,94,.09)}
+  .track .top{padding:24px 26px 22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
+  .track .pill{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:5px;margin-bottom:11px}
+  .track[data-p="soul"] .pill{background:rgba(236,29,94,.1);color:var(--soul)}
+  .track[data-p="system"] .pill{background:rgba(251,183,49,.2);color:var(--system-ink)}
+  .track[data-p="strategy"] .pill{background:rgba(33,150,243,.11);color:var(--strategy)}
+  .track h4{font-size:1.22rem;margin-bottom:12px}
+  .track .pain{font-size:1rem;font-style:italic;color:var(--gray);line-height:1.5;border-left:2px solid var(--line);padding-left:14px;margin-bottom:12px}
+  .track .gain{font-size:.95rem;color:var(--navy);font-weight:400}
+  .track .addbtn{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font-size:.8rem;font-weight:600;color:var(--navy);cursor:pointer;font-family:inherit;white-space:nowrap;transition:.15s}
+  .track .addbtn:hover{border-color:var(--soul);color:var(--soul)}
+  .track.on .addbtn{background:var(--soul);border-color:var(--soul);color:#fff}
+  .track .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 26px;border-top:1px solid var(--line);background:#FBFCFD}
+  .track .toggle{background:none;border:0;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--navy);cursor:pointer;padding:0;display:flex;align-items:center;gap:7px}
+  .track .toggle:hover{color:var(--soul)}
+  .track .toggle .car{transition:.2s;display:inline-block;font-size:.7rem}
+  .track.open .toggle .car{transform:rotate(180deg)}
+  .track .n{font-size:.75rem;color:#A6AAB4;letter-spacing:.04em}
+  .track .tools{display:none;padding:6px 26px 22px;grid-template-columns:1fr 1fr;gap:8px}
+  .track.open .tools{display:grid}
+  .tool{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:12px 13px;border:1px solid transparent;border-radius:10px;background:var(--paper);cursor:pointer;font-family:inherit;transition:.14s}
+  .tool:hover{background:#F1F3F7}
+  .tool .box{flex:0 0 16px;height:16px;border-radius:4px;border:1.5px solid #C7CCD6;margin-top:3px;transition:.14s;position:relative}
+  .tool.on{background:#FFF7FA;border-color:#F8C8D8}
+  .tool.on .box{background:var(--soul);border-color:var(--soul)}
+  .tool.on .box:after{content:"✓";color:#fff;font-size:.6rem;position:absolute;top:-2px;left:2px}
+  .tool .tn{font-size:.86rem;font-weight:600;color:var(--navy);line-height:1.35;display:block}
+  .tool .tn i{font-style:normal;font-weight:400;color:#A6AAB4;font-size:.68rem}
+  .tool .td{font-size:.78rem;line-height:1.45;color:var(--gray);margin-top:3px;display:block}
+  .attrib{font-size:.72rem;color:#A6AAB4;margin-top:28px;line-height:1.6}
+
+  /* road map panel */
+  .map{position:sticky;top:112px;background:var(--navy);border-radius:20px;padding:30px 28px;color:var(--sky)}
+  .map h3{color:#fff;font-size:1.15rem}
+  .map .sub{font-size:.85rem;color:rgba(176,200,252,.85);margin-top:6px;line-height:1.5}
+  .map .empty{margin-top:24px;border:1.5px dashed rgba(176,200,252,.3);border-radius:12px;padding:26px 20px;text-align:center;font-size:.88rem;color:rgba(176,200,252,.7)}
+  .months{list-style:none;margin-top:22px}
+  .months li{padding:14px 0;border-bottom:1px solid rgba(176,200,252,.14)}
+  .months li:last-child{border-bottom:0}
+  .months .hd{display:flex;gap:12px;align-items:flex-start}
+  .months .mo{flex:0 0 auto;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.1);border-radius:5px;padding:5px 8px;color:#fff;margin-top:1px}
+  .months .t{flex:1;font-size:.92rem;color:#fff;font-weight:500;line-height:1.4}
+  .months .rm{background:none;border:0;color:rgba(176,200,252,.5);cursor:pointer;font-size:1rem;line-height:1;padding:2px 4px;font-family:inherit}
+  .months .rm:hover{color:var(--convene)}
+  .months .sub2{margin:8px 0 0 46px;font-size:.78rem;color:rgba(176,200,252,.85);line-height:1.6}
+  .months .sub2 b{color:#fff;font-weight:500}
+  .map .foot{margin-top:24px;padding-top:22px;border-top:1px solid rgba(176,200,252,.18)}
+  .map .foot .btn{width:100%;text-align:center;font-size:.9rem;padding:13px 20px}
+  .map .foot .note{font-size:.75rem;color:rgba(176,200,252,.65);text-align:center;margin-top:12px;line-height:1.5}
+  .map .count{font-size:.75rem;color:rgba(176,200,252,.75);margin-top:16px;letter-spacing:.05em;text-transform:uppercase;font-weight:500}
+
+  /* ---------- THE CHAIR ---------- */
+  .chair{background:#fff;border-top:1px solid var(--line)}
+  .chair-top{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+  .chair-top h2{margin-top:16px}
+  .chair-lede{font-size:1.08rem;padding-bottom:4px}
+  .where{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .where .w{padding:26px 28px;border-right:1px solid var(--line)}
+  .where .w:last-child{border-right:0}
+  .where .w:nth-child(2){background:#FFF9F7}
+  .where .wn{display:block;font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#A6AAB4;margin-bottom:12px}
+  .where .w:nth-child(2) .wn{color:var(--convene)}
+  .where .w p{font-size:.92rem;line-height:1.6}
+  .where .w b{color:var(--navy);font-weight:600;font-size:1rem}
+
+  .chairsplit{display:grid;grid-template-columns:1fr 64px 1fr;align-items:stretch;margin-top:36px}
+  .side{border-radius:18px;padding:34px 34px}
+  .side .lab{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+  .side h3{font-size:1.35rem;margin-bottom:12px}
+  .side p{font-size:.98rem}
+  .side.you{background:var(--paper);border:1px solid var(--line)}
+  .side.you .lab{color:var(--gray)}
+  .side.chairside{background:#FFF4F0;border:1px solid #FFD9CC}
+  .side.chairside .lab{color:var(--convene)}
+  .joiner{display:flex;align-items:center;justify-content:center}
+  .joiner span{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:400}
+  .roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+  .role{border-top:2px solid var(--line);padding-top:22px}
+  .role .ic{font-size:.7rem;font-weight:700;letter-spacing:.14em;color:var(--convene)}
+  .role h4{font-size:1.08rem;margin:8px 0 10px}
+  .role p{font-size:.92rem;line-height:1.6}
+  .chairnote{margin-top:52px;background:var(--navy);border-radius:18px;padding:32px 36px}
+  .chairnote p{color:var(--sky);font-size:1.08rem;line-height:1.6;max-width:900px}
+  .chairnote b{color:#fff;font-weight:600}
+
+  /* ---------- HOW ---------- */
+  .how{background:var(--paper)}
+  .how .head{max-width:700px}
+  .how h2{margin:16px 0 14px}
+  .steps{margin-top:52px;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+  .step{padding:0 26px 0 0;position:relative}
+  .step:before{content:"";position:absolute;top:17px;left:0;right:12px;height:2px;background:var(--line)}
+  .step:last-child:before{display:none}
+  .step .n{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-size:.82rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .step:nth-child(1) .n{background:var(--soul)}
+  .step:nth-child(5) .n{background:var(--strategy)}
+  .step h4{font-size:1.02rem;margin-bottom:8px}
+  .step p{font-size:.92rem;line-height:1.6}
+
+  /* ---------- PRICING ---------- */
+  .pricing{background:var(--navy);color:var(--sky)}
+  .pricing h2{color:#fff}
+  .pricegrid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;margin-top:48px}
+  .pricecard{background:#fff;border-radius:20px;padding:44px 40px;color:var(--gray)}
+  .pricecard .num{font-size:4.2rem;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-.03em}
+  .pricecard .per{font-size:1rem;color:var(--gray);margin-left:6px;font-weight:400}
+  .pricecard .sub{font-size:.95rem;margin:14px 0 26px}
+  .pricecard .btn{width:100%;text-align:center}
+  .bonus{background:rgba(255,255,255,.06);border:1px solid rgba(176,200,252,.22);border-radius:20px;padding:44px 40px}
+  .bonus h3{color:#fff;margin:10px 0 8px}
+  .bonus ul{list-style:none;margin-top:20px}
+  .bonus li{padding:12px 0 12px 28px;position:relative;font-size:.98rem;color:var(--sky);border-bottom:1px solid rgba(176,200,252,.14)}
+  .bonus li:last-child{border-bottom:0}
+  .bonus li:before{content:"+";position:absolute;left:0;top:11px;color:var(--convene);font-weight:700}
+  .bonus li b{color:#fff;font-weight:600}
+
+  /* ---------- FIT ---------- */
+  .fit .wrap{max-width:900px;text-align:center}
+  .fitgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:44px;text-align:left}
+  .fitgrid div{background:var(--paper);border-radius:14px;padding:22px 24px;font-size:.98rem}
+  .fitgrid div b{color:var(--navy);font-weight:600}
+
+  /* ---------- FINAL ---------- */
+  .final{background:linear-gradient(120deg,var(--soul) 0%,#B8145C 55%,#7A1E8C 100%);color:#fff}
+  .final .wrap{max-width:820px;text-align:center}
+  .final h2{color:#fff;font-size:clamp(2.1rem,3.8vw,3.1rem)}
+  .final p{color:rgba(255,255,255,.9);font-size:1.15rem;margin:22px auto 36px;max-width:640px}
+  .final .fine{font-size:.85rem;color:rgba(255,255,255,.75);margin-top:22px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#8A8D96;padding:56px 0}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  footer .lockup img.convene{height:40px;filter:brightness(0) invert(1);opacity:.92}
+  footer .lockup img.s2{height:26px;filter:brightness(0) invert(1);opacity:.92}
+  footer .lockup .x:before{color:rgba(255,255,255,.3)}
+  footer p{font-size:.82rem}
+
+  @media(max-width:1000px){
+    .track.open .tools{grid-template-columns:1fr}
+    .chair-top{grid-template-columns:1fr;gap:20px;align-items:start}
+    .where{grid-template-columns:1fr}
+    .where .w{border-right:0;border-bottom:1px solid var(--line)}
+    .chairsplit{grid-template-columns:1fr}
+    .joiner{padding:16px 0}
+    .roles{grid-template-columns:1fr 1fr}
+    .cur-grid{grid-template-columns:1fr}
+    .map{position:static}
+    .steps{grid-template-columns:1fr;gap:0}
+    .step{padding:0 0 26px 0}
+    .step:before{display:none}
+  }
+  @media(max-width:820px){
+    section{padding:72px 0}
+    .nav{display:none}
+    .gap,.pillars,.pricegrid,.fitgrid,.mods,.roles{grid-template-columns:1fr}
+    .strip .wrap{grid-template-columns:1fr}
+    .strip > .wrap > div{border-right:0;border-bottom:1px solid rgba(255,255,255,.11);padding-left:0}
+    .lockup img.convene{height:34px}
+    .lockup img.s2{height:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     [SWAP] CO-BRAND LOCKUP  ·  header + footer
+     Change the partner logo <img> (class="convene") in BOTH the
+     topbar and the footer. Keep the S&S logo. If the partner has a
+     brand color, update  --convene  in :root to match.
+     ============================================================ -->
+<!-- ================= CO-BRAND ================= -->
+<header class="topbar">
+  <div class="wrap">
+    <div class="lockup">
+      <img class="convene" src="https://convenenow.com/wp-content/uploads/2026/01/Conven-Logo_30-Years_Nav.png" alt="Convene">
+      <div class="x"></div>
+      <img class="s2" src="https://www.systemandsoul.com/hs-fs/hubfs/Logos/System%20and%20Soul%20vector%20source-06.png" alt="System &amp; Soul">
+    </div>
+    <nav class="nav">
+      <a href="#problem">The Problem</a>
+      <a href="#offer">The Program</a>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#chair">Your Chair</a>
+      <a href="#how">How It Works</a>
+      <a class="btn btn-primary btn-sm" href="#pricing">Start — $299/mo</a>
+    </nav>
+  </div>
+</header>
+<div class="band">Convene <b>×</b> System &amp; Soul &nbsp;·&nbsp; On-demand tools, <b>coached by your Convene Chair</b></div>
+
+<!-- ============================================================
+     [SWAP] HERO  ·  audience + partner
+     .badge  = partnership line
+     h1      = the hook (CEO vs leader changes this most)
+     .lede   = the tension  ·  .lede2 = the offer sentence
+     .fine   = where it's delivered
+     ============================================================ -->
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span> A Convene × System &amp; Soul collaboration</div>
+    <h1>You're entrusted to lead.<br>You were never handed <em>a road map</em>.</h1>
+    <p class="lede">You have a peer group and a Chair supporting your growth. But when you get back to work, showing up well and executing effectively is still up to you. <span class="aside">(And most of us never got a manual for our work.)</span></p>
+    <p class="lede2">The <strong>Convene × S2 Leader Accelerator</strong> is on-demand leadership and operations training plus live coaching with your Chair. This program is for you if you're expected to lead, manage, and perform — but need a clearer path to doing it well.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#pricing">Start for $299/mo</a>
+      <a class="btn btn-ghost" href="#curriculum">Build your road map</a>
+    </div>
+    <p class="fine">On demand inside S2 Sync · Coached in your One2One · Worked in your Convene Team</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     [SWAP-LIGHT] STATS  ·  swap partner-sourced stats; keep layout.
+     NOTE: verify any stat before publishing (Gallup 1-in-10 unconfirmed).
+     ============================================================ -->
+<!-- ================= STATS ================= -->
+<div class="strip">
+  <div class="wrap">
+    <div>
+      <b>75%</b>
+      <p>of CEOs struggle with isolation and get no outside leadership advice.</p>
+      <small>Stanford University</small>
+    </div>
+    <div>
+      <b>1 in 10</b>
+      <p>managers have the natural talent to manage — the rest were never developed.</p>
+      <small>Gallup</small>
+    </div>
+    <div>
+      <b>$299</b>
+      <p>per month — your whole leadership bench, not one coaching seat.</p>
+      <small>Convene member pricing</small>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     [SWAP] PROBLEM  ·  the audience pivot lives here
+       CEO version    -> card 1 "you can't teach your instinct",
+                         card 2 "your team can't own it"
+       LEADER version -> card 1 "you were handed responsibility,
+                         not training", card 2 the team you lead
+     ============================================================ -->
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="problem">
+  <div class="wrap">
+    <div class="rule"><i></i><i></i><i></i></div>
+    <p class="eyebrow" style="margin-top:26px">The Problem</p>
+    <h2>The gap runs in both directions.</h2>
+    <div class="gap">
+      <div class="gapcard">
+        <p class="who">At the top</p>
+        <h3>You know how to do it. You've never been able to teach it.</h3>
+        <p>You have the vision, the instinct, and skill you earned the hard way. But instinct isn't transferable. It doesn't hand off, doesn't scale, and can't be delegated — so it stays locked in you.</p>
+        <p>Maybe your team is hungry and ready. You still don't have the hours to mentor every one of them the way each of them actually needs.</p>
+        <div class="tell">
+          <b>How it shows up</b>
+          Your calendar fills with check-ins on decisions you shouldn't be in. You hold responsibility you meant to hand off months ago. And your team isn't rising to the level the company now requires.
+        </div>
+      </div>
+      <div class="gapcard">
+        <p class="who">One level down</p>
+        <h3>They'd own the work. Nobody ever defined what ownership means.</h3>
+        <p>They aren't disengaged — they're unclear. They watch you decide fast and confidently, and they can't reverse-engineer how you got there. So they wait, they check in, and they hand it back up.</p>
+        <p>Without decision rights, defined outcomes, and shared language, "ownership" is a word said in meetings, not a thing anyone can actually do.</p>
+        <div class="tell">
+          <b>How it shows up</b>
+          Work stalls at their desk waiting on your yes. Standards get guessed at instead of met. Your best people plateau — and the ambitious ones start looking for a company that will actually develop them.
+        </div>
+      </div>
+    </div>
+    <div class="pull">
+      <p>"Great people + bad system = bad result. Fix the system AND equip the people running it."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [KEEP] OFFER / THREE PILLARS  ·  brand-stable.
+     Only edit the intro <p> if it names the partner's coach role.
+     ============================================================ -->
+<!-- ================= OFFER ================= -->
+<section id="offer" class="offer">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The Program</p>
+      <h2>Leader Accelerator</h2>
+      <p>The same operating frameworks System &amp; Soul uses with CEOs — made teachable, delivered on demand to every leader you're counting on, and <strong>coached by your Convene Chair</strong>. Three pillars. One operating system. One shared language, from the boardroom to the front line.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="tag">Soul</p>
+        <h3>Self-Leadership</h3>
+        <p>How a leader shows up: trust, engagement, honest conversations, and a personal road map worth following.</p>
+      </div>
+      <div class="pillar">
+        <p class="tag">System</p>
+        <h3>Operational Execution</h3>
+        <p>How the work gets done: decision rights, execution tools, process, and metrics that actually move things.</p>
+      </div>
+      <div class="pillar">
+        <p class="tag">Strategy</p>
+        <h3>Direction &amp; Focus</h3>
+        <p>Where you're going: vision turned into prioritized bets and one page the whole team can execute against.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [KEEP] CURRICULUM BUILDER  ·  DO NOT rebuild.
+     32 tools / 6 tracks + road-map logic live in the <script> at
+     the bottom. This is the reusable engine across every variant.
+     Touch only if the curriculum itself changes.
+     ============================================================ -->
+<!-- ================= CURRICULUM BUILDER ================= -->
+<section id="curriculum" class="curriculum">
+  <div class="wrap">
+    <div class="cur-head">
+      <div class="intro">
+        <p class="eyebrow">The Curriculum</p>
+        <h2>Start with the pain. Not the syllabus.</h2>
+        <p>Every tool in the Leader Accelerator exists to kill a specific problem. Six tracks across the three pillars — 35 tools in total. Pick what sounds like your company right now, and we'll sequence it into a road map.</p>
+      </div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip on" data-f="all">All six tracks</button>
+      <button class="chip" data-f="soul">Soul · Self-Leadership</button>
+      <button class="chip" data-f="system">System · Execution</button>
+      <button class="chip" data-f="strategy">Strategy · Direction</button>
+    </div>
+
+    <div class="cur-grid">
+      <div class="tracks" id="tracks"></div>
+
+      <aside class="map">
+        <h3>Your Road Map</h3>
+        <p class="sub">Tracks sequence in the order you add them — roughly one focus per phase with your Chair or coach.</p>
+        <div id="mapBody">
+          <div class="empty">Pick the problems you're feeling.<br>Your road map builds itself.</div>
+        </div>
+        <p class="count" id="count"></p>
+        <div class="foot">
+          <a class="btn btn-primary" href="#pricing">Start the program — $299/mo</a>
+          <p class="note">Bring this road map to your Convene Chair and make it your coaching agenda.</p>
+        </div>
+      </aside>
+    </div>
+    <p class="attrib">Hedgehog Concept © Jim Collins · Zone to Win © Geoffrey Moore · Fierce Conversations © Susan Scott. Taught and applied within the System &amp; Soul framework.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     [SWAP-HEAVY] PARTNER COACHING SECTION  ·  most partner-specific block.
+     Convene = "coached by your Chair" (One2One + Team).
+     Other partner -> their coaching model, or DELETE the whole
+     section if the partner has no coaching layer. Also update the
+     #chair nav link and any "coached by your Chair" mentions elsewhere.
+     ============================================================ -->
+<!-- ================= THE CHAIR ================= -->
+<section id="chair" class="chair">
+  <div class="wrap">
+    <div class="chair-top">
+      <div>
+        <p class="eyebrow alt">Coached By Your Chair</p>
+        <h2>This isn't a course you take alone.</h2>
+      </div>
+      <p class="chair-lede">Leader Accelerator is built to be <strong>co-delivered with your Convene Chair</strong>. The tools are yours on demand — but the coaching happens where it already happens: in your One2One, and in the room with your Team. Your Chair knows the framework, so the work you do on your own becomes the agenda you work on together.</p>
+    </div>
+
+    <div class="where">
+      <div class="w">
+        <span class="wn">On your own</span>
+        <p><b>Inside S2 Sync</b><br>On-demand tools, at your pace, applied to your business.</p>
+      </div>
+      <div class="w">
+        <span class="wn">In your One2One</span>
+        <p><b>Coached by your Chair</b><br>Your road map becomes the coaching agenda — challenged, refined, held to.</p>
+      </div>
+      <div class="w">
+        <span class="wn">In your Team</span>
+        <p><b>Worked with your peers</b><br>Bring the hard ones to the group and pressure-test them with people who've been there.</p>
+      </div>
+    </div>
+
+    <div class="chairsplit">
+      <div class="side you">
+        <p class="lab">The work is yours</p>
+        <h3>You do the reps.</h3>
+        <p>The training is on demand, at your pace. You run the tools with your own team, in your own business, against your own problems. Nobody can do that part for you — and nobody should.</p>
+      </div>
+      <div class="joiner"><span>+</span></div>
+      <div class="side chairside">
+        <p class="lab">The coaching is theirs</p>
+        <h3>You're probably underleveraging your Chair.</h3>
+        <p>Once a month you sit across from one of the sharpest operators you know — and then the insight evaporates on the drive home. This gives your Chair something concrete to coach against, and they're trained on the framework, so they aren't guessing alongside you.</p>
+      </div>
+    </div>
+
+    <div class="roles">
+      <div class="role">
+        <span class="ic">01</span>
+        <h4>Accountability</h4>
+        <p>Self-paced work dies without a deadline and a person. Your Chair is both. You show up next month with the module done — or with a real reason you didn't.</p>
+      </div>
+      <div class="role">
+        <span class="ic">02</span>
+        <h4>Challenger</h4>
+        <p>They press on the answer you're avoiding. The decision you keep re-taking. The person you haven't confronted. That's the part no course can do for you.</p>
+      </div>
+      <div class="role">
+        <span class="ic">03</span>
+        <h4>Advocate</h4>
+        <p>Someone in your corner who knows your business, your board, and your blind spots — and who wants this to work for you specifically.</p>
+      </div>
+      <div class="role">
+        <span class="ic">04</span>
+        <h4>Guide</h4>
+        <p>Things come up. Your Chair helps you parse them, and points you back to the right tool — so you're not inventing an answer from scratch.</p>
+      </div>
+    </div>
+
+    <div class="chairnote">
+      <p><b>The result:</b> you stop running at six initiatives at once. You have one directed road map for your operations and your leadership growth — and someone whose job is to keep you on it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [SWAP] HOW IT WORKS  ·  step 2 is partner-specific (Chair).
+     Header + step 1/5 shift with audience (leader-growth vs CEO-cascade).
+     ============================================================ -->
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how" class="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">How It Works</p>
+      <h2>Build the skills. Bring your team with you.</h2>
+      <p>Five steps to lead and operate with more confidence — and lift the people around you as you go.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h4>Find your starting point</h4>
+        <p>Name the skills and systems you've always wanted to sharpen. The curriculum meets you where you are, not at square one.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h4>Make it your Chair's agenda</h4>
+        <p>This is co-delivered. Your Chair coaches you through it in your One2One — and the hard ones go to your Team.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h4>Build your custom map</h4>
+        <p>Pull from the Leader Accelerator toolkit to prioritize the skills and systems that get you the best results, fastest.</p>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <h4>Put it into practice</h4>
+        <p>Run it with your team inside S2 Sync — track the work, hold the rhythm, and build momentum instead of losing it.</p>
+      </div>
+      <div class="step">
+        <div class="n">5</div>
+        <h4>Level up — and everyone around you</h4>
+        <p>You lead with more clarity, your team steps up to own their work, and better decisions get made without you in the middle of every one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [SWAP] PRICING  ·  price + partner bonuses.
+     Bonuses list is Convene-specific. "special rate" still needs a
+     real member number or softer wording. Confirm before publish.
+     ============================================================ -->
+<!-- ================= PRICING ================= -->
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <p class="eyebrow light">Investment</p>
+    <h2>One price. You and your whole team.</h2>
+    <div class="pricegrid">
+      <div class="pricecard">
+        <p class="eyebrow">Leader Accelerator</p>
+        <p style="margin-top:20px"><span class="num">$299</span><span class="per">/month</span></p>
+        <p class="sub">Recurring. On-demand content, coached by your Convene Chair. Scales with your team — not per seat, not per coaching hour.</p>
+        <a class="btn btn-primary" href="#">Start now</a>
+      </div>
+      <div class="bonus">
+        <p class="eyebrow alt">Included for Convene members</p>
+        <p style="color:#fff;font-size:1.05rem;font-weight:400;margin-top:14px">Convene members get the full program at the special rate — plus:</p>
+        <ul>
+          <li><b>S2 Business Health Diagnostic</b> — baseline your org before you start</li>
+          <li><b>Leadership Pulse (360 assessment)</b> — an honest look at your personal leadership, and a growth plan to guide you</li>
+          <li><b>Advanced resources to use with your team</b> — worksheets, AI tools, and guides for leading difficult conversations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [SWAP] IS THIS A FIT  ·  fully audience-driven (CEO vs leader).
+     ============================================================ -->
+<!-- ================= FIT ================= -->
+<section class="fit">
+  <div class="wrap">
+    <p class="eyebrow">Is This A Fit?</p>
+    <h2>Built for the leader who wants to keep growing.</h2>
+    <div class="fitgrid">
+      <div><b>You lead a team</b> and want to do it with more skill, clarity, and confidence.</div>
+      <div><b>You were handed responsibility</b> without the training to match — and you're ready to close that gap.</div>
+      <div><b>You want to develop your people</b>, not just manage them — and give them a real path to owning their work.</div>
+      <div><b>You want tools you'll actually use</b> — practical, coached, and applied to your real business.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     [SWAP] FINAL CTA  ·  headline + CTA per audience.
+     .fine line ("Exclusive to Convene members") is partner-specific.
+     ============================================================ -->
+<!-- ================= FINAL ================= -->
+<section class="final">
+  <div class="wrap">
+    <h2>Learn the skills that transform how you lead.</h2>
+    <p>Build the confidence and the tools you've always wanted — and empower your team to rise with you.</p>
+    <a class="btn btn-light" href="#">Start for $299/mo</a>
+    <p class="fine">Exclusive to Convene members · Cancel anytime</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="lockup">
+      <img class="convene" src="https://convenenow.com/wp-content/uploads/2026/01/Conven-Logo_30-Years_Nav.png" alt="Convene">
+      <div class="x"></div>
+      <img class="s2" src="https://www.systemandsoul.com/hs-fs/hubfs/Logos/System%20and%20Soul%20vector%20source-06.png" alt="System &amp; Soul">
+    </div>
+    <p>Leader Accelerator — a Convene × System &amp; Soul partnership. © 2026 System &amp; Soul Framework, LLC.</p>
+  </div>
+</footer>
+
+<script>
+const TRACKS = [
+  {
+    id:"structure", p:"system", name:"Structure & Ownership",
+    pain:"“Every decision routes back to me — and nobody's actually sure who owns what.”",
+    gain:"Decisions get made at the right level, by the right person, without you in the room.",
+    tools:[
+      {t:"Org Chart", d:"Design the structure the business needs to grow into — not the one it grew out of."},
+      {t:"C.A.R.", d:"Clarity, Autonomy, Results — the three essentials of any leadership role."},
+      {t:"Healthy F.I.T.", d:"Align the function of the role, and align the person with the soul of the business."},
+      {t:"Command by Intent", d:"People act on intent instead of waiting on permission."},
+      {t:"Decision-Making Hierarchy", d:"Who decides what, where it escalates, and where nobody needs to ask."},
+      {t:"Decision Tree", src:"Fierce Conversations", d:"A shared map for which calls are theirs, yours, or joint."},
+      {t:"Lead On Level Operations", d:"Every leader operating at their level — not covering for the one below."},
+      {t:"Process Mapping", d:"Get the work out of three people's heads and into something teachable."}
+    ]
+  },
+  {
+    id:"pace", p:"system", name:"Operating Pace & Focus",
+    pain:"“We're busy. I couldn't actually tell you if we're winning — or what we're supposed to be working on.”",
+    gain:"Everyone can see what winning looks like, what matters this quarter, and what to do when something gets in the way.",
+    tools:[
+      {t:"Scoreboard", d:"Clarity on the metrics you measure and the cadence for measuring them."},
+      {t:"Team Scoreboards", d:"Every team knows whether it's winning — without waiting for you to say so."},
+      {t:"Role-Level KPIs", d:"Every person knows what winning looks like in their own seat."},
+      {t:"90-Day Objectives", d:"The key projects that advance the growth goals — so aspiration becomes finished work."},
+      {t:"D.A.T. Problem-Solving", d:"Define, Align, Take action on whatever is standing in the way of the most important work."},
+      {t:"Quarterly Cadence", d:"The rhythm that keeps the important work from being buried by the urgent."},
+      {t:"S2 Sync Dashboards", d:"The scoreboard and the objectives live where the team already works — not in a deck."}
+    ]
+  },
+  {
+    id:"comms", p:"system", name:"Effective Communication",
+    pain:"“That meeting could have been an email — and half the company still doesn't know what we decided.”",
+    gain:"The message survives the trip from the boardroom to the front line, and the hard things get said early.",
+    tools:[
+      {t:"Weekly Sync", d:"Connect as a team, stay on the objectives, address what's in the way."},
+      {t:"Meeting Effectiveness Framework", d:"Kill the meeting that should have been an email."},
+      {t:"Facilitation Best Practices", d:"Run the room so problems get solved, not narrated."},
+      {t:"Leading Difficult Conversations", d:"Say the hard thing early and cleanly, before it becomes expensive."},
+      {t:"Cascading Communication", d:"What gets decided at the top actually lands — and survives — at the front line."}
+    ]
+  },
+  {
+    id:"people", p:"soul", name:"Growing Your People",
+    pain:"“My best people plateau — and then they leave.”",
+    gain:"Leaders who are growing on purpose, and staying because they can see where they're going.",
+    tools:[
+      {t:"Personal Road Map", d:"One page: mission, role, KPIs, objectives, goals. A future worth staying for."},
+      {t:"Quarterly Conversations", d:"A repeatable growth conversation that resets priorities without dread."},
+      {t:"Effective Check-Ins", d:"A 1:1 that surfaces problems early and ends with them owning the next move."},
+      {t:"Two Attributes of Exceptional Leaders", d:"Name what makes a great leader great — then coach for it."},
+      {t:"Hiring & Interviewing for Healthy F.I.T.", d:"Hire for the seat and the soul of the business, not the résumé."}
+    ]
+  },
+  {
+    id:"culture", p:"soul", name:"Culture & Trust",
+    pain:"“We have values on a wall that nobody actually lives.”",
+    gain:"A culture people can name, trust, and tell the truth inside of.",
+    tools:[
+      {t:"Values", d:"Who we say we are — and an honest look at whether we are."},
+      {t:"Culture / Org Habits", d:"Assess the real culture, then act to make the stated one true."},
+      {t:"Four Gates of Trust", d:"Diagnose which gate of trust is closed on your team — and open it."},
+      {t:"Engagement Index", d:"Know who's checked out long before they resign."}
+    ]
+  },
+  {
+    id:"direction", p:"strategy", name:"Direction & Focus",
+    pain:"“Everything is a priority, so nothing actually moves.”",
+    gain:"One direction, a short list of bets, and one page the whole company can execute against.",
+    tools:[
+      {t:"Destination", d:"A vibrantly clear destination that creates momentum and focus."},
+      {t:"Identity / Onliness", d:"Your organization's unique identity in a single sentence."},
+      {t:"Hedgehog Concept", src:"Jim Collins", d:"Piercing clarity about where authentic power lies — the filter that makes focus decisions obvious."},
+      {t:"Bets / The Bet Box", d:"The long-term risks you're willing to take to reach the Destination."},
+      {t:"Zone to Win", src:"Geoffrey Moore", d:"Where to invest — and where to stop."},
+      {t:"System & Soul Road Map", d:"One page the whole company understands, remembers, and executes."}
+    ]
+  }
+];
+
+const LABEL = {soul:"Soul", system:"System", strategy:"Strategy"};
+let filter = "all";
+let order = [];              // track ids, in the order added
+let opened = {};             // track id -> expanded?
+let chosen = {};             // track id -> Set of tool indexes
+
+const tracksEl = document.getElementById("tracks");
+const mapBody  = document.getElementById("mapBody");
+const countEl  = document.getElementById("count");
+const T = id => TRACKS.find(t=>t.id===id);
+
+function renderTracks(){
+  tracksEl.innerHTML = TRACKS.map(tr=>{
+    if(filter!=="all" && tr.p!==filter) return "";
+    const on   = order.includes(tr.id);
+    const open = !!opened[tr.id];
+    const sel  = chosen[tr.id] || new Set();
+    const cls  = `track${on?" on":""}${open?" open":""}`;
+    const note = !on ? `${tr.tools.length} tools`
+               : sel.size ? `${sel.size} of ${tr.tools.length} tools selected`
+               : `All ${tr.tools.length} tools included`;
+    return `<div class="${cls}" data-p="${tr.p}" data-id="${tr.id}">
+      <div class="top">
+        <div>
+          <span class="pill">${LABEL[tr.p]}</span>
+          <h4>${tr.name}</h4>
+          <p class="pain">${tr.pain}</p>
+          <p class="gain">${tr.gain}</p>
+        </div>
+        <button class="addbtn" data-act="track">${on?"✓ Added":"+ Add track"}</button>
+      </div>
+      <div class="bar">
+        <button class="toggle" data-act="open"><span class="car">▾</span>${open?"Hide the tools":"See the tools inside"}</button>
+        <span class="n">${note}</span>
+      </div>
+      <div class="tools">
+        ${tr.tools.map((tool,i)=>`
+          <button class="tool${sel.has(i)?" on":""}" data-act="tool" data-i="${i}">
+            <span class="box"></span>
+            <span>
+              <span class="tn">${tool.t}${tool.src?` <i>· ${tool.src}</i>`:""}</span>
+              <span class="td">${tool.d}</span>
+            </span>
+          </button>`).join("")}
+      </div>
+    </div>`;
+  }).join("");
+}
+
+tracksEl.addEventListener("click", e=>{
+  const btn = e.target.closest("[data-act]"); if(!btn) return;
+  const id  = btn.closest(".track").dataset.id;
+  const act = btn.dataset.act;
+
+  if(act === "open"){ opened[id] = !opened[id]; }
+
+  if(act === "track"){
+    const at = order.indexOf(id);
+    if(at > -1){ order.splice(at,1); delete chosen[id]; }
+    else { order.push(id); opened[id] = true; }
+  }
+
+  if(act === "tool"){
+    const i = parseInt(btn.dataset.i,10);
+    if(!order.includes(id)) order.push(id);          // picking a tool adds its track
+    if(!chosen[id]) chosen[id] = new Set();
+    chosen[id].has(i) ? chosen[id].delete(i) : chosen[id].add(i);
+    if(chosen[id].size === 0) delete chosen[id];     // back to "all tools"
+  }
+
+  renderTracks(); renderMap();
+});
+
+function renderMap(){
+  if(!order.length){
+    mapBody.innerHTML = `<div class="empty">Pick the problems you're feeling.<br>Your road map builds itself.</div>`;
+    countEl.textContent = "";
+    return;
+  }
+  mapBody.innerHTML = `<ul class="months">` + order.map((id,n)=>{
+    const tr  = T(id);
+    const sel = chosen[id];
+    const detail = sel
+      ? [...sel].sort((a,b)=>a-b).map(i=>tr.tools[i].t).join(" · ")
+      : `<b>All ${tr.tools.length} tools</b> in this track`;
+    return `<li>
+      <div class="hd">
+        <span class="mo">Phase ${n+1}</span>
+        <span class="t">${tr.name}</span>
+        <button class="rm" data-id="${id}" aria-label="Remove">×</button>
+      </div>
+      <div class="sub2">${detail}</div>
+    </li>`;
+  }).join("") + `</ul>`;
+
+  mapBody.querySelectorAll(".rm").forEach(b=>{
+    b.addEventListener("click",()=>{
+      const id = b.dataset.id;
+      order.splice(order.indexOf(id),1);
+      delete chosen[id];
+      renderTracks(); renderMap();
+    });
+  });
+
+  const tools = order.reduce((s,id)=> s + (chosen[id] ? chosen[id].size : T(id).tools.length), 0);
+  countEl.textContent = `${order.length} track${order.length>1?"s":""} · ${tools} tools · ~${order.length} phase${order.length>1?"s":""} of coaching`;
+}
+
+document.getElementById("filters").addEventListener("click",e=>{
+  const c = e.target.closest(".chip"); if(!c) return;
+  filter = c.dataset.f;
+  document.querySelectorAll("#filters .chip").forEach(x=>x.classList.toggle("on", x===c));
+  renderTracks();
+});
+
+renderTracks(); renderMap();
+</script>
+</body>
+</html>
