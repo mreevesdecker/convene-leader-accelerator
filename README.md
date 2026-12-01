@@ -1,3 +1,9 @@
+# This page has moved
+
+The Leader Accelerator for Convene page now lives in `mreevesdecker/training` at https://training.systemandsoul.com/convene/. This repo only redirects there.
+
+---
+
 # Leader Accelerator — Convene × System & Soul
 
 Landing page mockup for the Leader Accelerator, positioned for Convene members (CEOs, C-suite executives, and key leaders).
